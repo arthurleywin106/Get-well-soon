@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A Little Get Well Soon</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&family=Caveat:wght@500;600&display=swap');
+  :root { --cream:#fbf5ed; --rose:#b97878; --deep:#5d4546; --ink:#514345; --peach:#e8c9b9; --sage:#899987; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; overflow-x:hidden; color:var(--ink); font-family:'DM Sans',sans-serif; background:radial-gradient(ellipse at 12% 8%,#fffdf8 0,transparent 31%),radial-gradient(ellipse at 88% 88%,#dce4d8a8 0,transparent 35%),linear-gradient(135deg,#f7efe5 0%,#f2e3dc 48%,#e9e8dd 100%); }
+  body:before { content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.18; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E"); }
+  .petals { position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0; }
+  .petal { position:absolute; top:-45px; color:#b97878; opacity:.48; font-size:20px; animation:fall linear infinite; filter:drop-shadow(0 2px 2px #71836b30); }
+  @keyframes fall { to { transform:translate3d(var(--drift),110vh,0) rotate(420deg); } }
+  main { position:relative; z-index:1; min-height:100vh; display:grid; place-items:center; padding:42px 18px; }
+  .intro { position:fixed; inset:0; z-index:5; display:grid; place-items:center; padding:24px; text-align:center; background:radial-gradient(ellipse at 20% 15%,#fffdf6f2,transparent 45%),linear-gradient(145deg,#f6eee3f5,#e8e8ddf5 55%,#f0ddd8f5); backdrop-filter:blur(10px); transition:opacity .9s ease,visibility .9s ease; }
+  .intro.hidden { opacity:0; visibility:hidden; pointer-events:none; }
+  .intro-note { width:min(470px,100%); padding:46px 32px; border:1px solid #ffffffc9; border-radius:8px 30px 8px 30px; background:linear-gradient(145deg,#fffdf9f2,#f9f4ebf2); box-shadow:0 25px 75px #5d514022,0 0 0 7px #ffffff45; position:relative; }
+  .intro-note:before,.intro-note:after { content:"✧"; position:absolute; color:#9aa58e; font-size:24px; }
+  .intro-note:before { top:15px; left:19px; } .intro-note:after { bottom:15px; right:19px; }
+  .intro-flower { font-size:48px; animation:float 3s ease-in-out infinite; }
+  @keyframes float { 50% { transform:translateY(-9px) rotate(5deg); } }
+  .intro h2 { font:600 clamp(30px,7vw,42px)/1.2 'Playfair Display',serif; color:#665251; margin:16px 0 10px; }
+  .intro p { color:#7e7770; line-height:1.9; font-size:14px; }
+  .open-card { margin-top:14px; border:1px solid #ffffff80; border-radius:999px; padding:14px 27px; color:#fffdf8; background:linear-gradient(110deg,#8c7770,#a77d7b 58%,#9a9f88); font:600 14px 'DM Sans',sans-serif; cursor:pointer; box-shadow:0 9px 22px #77645a35; transition:transform .2s,box-shadow .2s; }
+  .open-card:hover { transform:translateY(-2px); box-shadow:0 12px 25px #c9858350; }
+  .card { opacity:0; transform:translateY(18px) scale(.985); transition:opacity 1s ease,transform 1s ease; }
+  .card.revealed { opacity:1; transform:translateY(0) scale(1); }
+  .dear { margin:18px 0 -3px; color:#a77b76; font:500 25px 'Caveat',cursive; }
+  .card { width:min(680px,100%); padding:clamp(30px,6vw,62px); text-align:center; background:linear-gradient(145deg,#fffefaF5,#fbf6edF2); border:1px solid #fff; border-radius:8px 34px 8px 34px; box-shadow:0 28px 85px #5d51402b, inset 0 0 0 1px #eee2d4; position:relative; }
+  .card:before,.card:after { content:'❀'; position:absolute; color:#9ca88f; font-size:30px; opacity:.72; }
+  .card:before { top:18px; left:22px; transform:rotate(-18deg); } .card:after { bottom:18px; right:22px; transform:rotate(18deg); }
+  .eyebrow { color:#8d8170; letter-spacing:.24em; text-transform:uppercase; font-size:10px; font-weight:600; }
+  h1 { font:600 clamp(42px,8vw,66px)/1.08 'Playfair Display',serif; color:#695253; margin:15px 0 8px; }
+  .subtitle { color:#8d8178; font-size:14px; letter-spacing:.04em; }
+  .bouquet { font-size:54px; margin:23px 0 18px; letter-spacing:5px; filter:drop-shadow(0 5px 5px #9b8e7930); }
+  .divider { display:flex; align-items:center; justify-content:center; gap:12px; color:#a1a98f; margin:25px 0; }
+  .divider:before,.divider:after { content:''; width:66px; height:1px; background:linear-gradient(90deg,transparent,#c9c5ad); }
+  .divider:after { background:linear-gradient(90deg,#c9c5ad,transparent); }
+  h2 { font:600 25px 'Playfair Display',serif; color:#76605a; margin:0 0 14px; }
+  .poem { font:500 25px/1.45 'Caveat',cursive; color:#97716d; margin:0 auto; }
+  .message { max-width:510px; margin:24px auto 0; font-size:15px; line-height:1.95; color:#625a53; }
+  .message strong { color:#8e6c69; font-weight:600; }
+  .signoff { margin-top:28px; font:600 25px 'Caveat',cursive; color:#8d7770; }
+  .tiny { margin-top:10px; font-size:11px; letter-spacing:.08em; color:#b69a90; }
+  @media(max-width:480px){ .card{border-radius:22px}.bouquet{font-size:43px}.poem{font-size:23px}.message{font-size:14px} }
+  @media(prefers-reduced-motion:reduce){.petal{animation:none;display:none}}
+</style>
+</head>
+<body>
+<div class="petals" id="petals" aria-hidden="true"></div>
+<section class="intro" id="intro">
+  <div class="intro-note">
+    <div class="intro-flower">🌷</div>
+    <div class="eyebrow">A little something for you</div>
+    <h2>Someone has a little surprise for you...</h2>
+    <p>A tiny bundle of flowers, warm thoughts, and a reminder that you're missed more than you know.</p>
+    <button class="open-card" id="openCard">Open your little surprise ♡</button>
+  </div>
+</section>
+<main>
+  <article class="card" id="greetingCard">
+    <div class="eyebrow">A little note, wrapped in warmth</div>
+    <div class="dear">Dear miruuuuu!,</div>
+    <h1>Get Well Soon</h1>
+    <div class="subtitle">Sending you a pocketful of sunshine 🌷</div>
+    <div class="bouquet" aria-hidden="true">🌼 🌸 🌷</div>
+    <div class="divider">♡</div>
+    <h2>A tiny wish for you</h2>
+    <p class="poem">Some days feel a little different,<br>when there's no message waiting to see,<br>No little story of how your day went,<br>No random updates sent to me.<br><br>So take your time, get better soon,<br>And let the days be kind to you.<br>There's someone here who misses you,<br>And hopes you're smiling through and through.</p>
+    <div class="divider">✿</div>
+    <p class="message">The days feel a little emptier when you’re not around. I miss your messages — the little updates about how your day is going, the random bits and pieces, all of it — <strong>more dearly than I can say.</strong><br><br>I really wish I could be there with you right now, making sure you're comfortable, bringing you little things you need, and taking care of you until you feel better. I hate that there's this distance between us when all I want is to be a little closer and make things easier for you. But until I can, please imagine a whole lot of care, warmth and the biggest hug coming your way. You don't have to reply or worry about anything — just rest and get better at your own pace.</p>
+    <div class="signoff">Get better soon, okay? ♡</div>
+  </article>
+</main>
+<script>
+  const intro = document.getElementById('intro');
+  const greetingCard = document.getElementById('greetingCard');
+  document.getElementById('openCard').addEventListener('click', () => {
+    intro.classList.add('hidden');
+    greetingCard.classList.add('revealed');
+  });
+
+  const layer = document.getElementById('petals');
+  const flowers = ['✿','❀','🌸','✾','❁'];
+  for (let i = 0; i < 24; i++) {
+    const petal = document.createElement('span');
+    petal.className = 'petal';
+    petal.textContent = flowers[i % flowers.length];
+    petal.style.left = `${Math.random() * 100}%`;
+    petal.style.fontSize = `${13 + Math.random() * 13}px`;
+    petal.style.animationDuration = `${11 + Math.random() * 15}s`;
+    petal.style.animationDelay = `${-Math.random() * 24}s`;
+    petal.style.setProperty('--drift', `${-70 + Math.random() * 140}px`);
+    layer.appendChild(petal);
+  }
+</script>
+</body>
+</html>
